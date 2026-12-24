@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>A chess game to look at</title>
+<meta property="og:title" content="A chess game to look at">
+<meta property="og:description" content="Opens in Pawn's Progress, a free chess app for iPhone.">
+<meta property="og:image" content="https://rogersluke8383lr-tech.github.io/pawns-progress/game/icon.png">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; max-width: 420px; margin: 0 auto; padding: 56px 24px; text-align: center; }
+  img { width: 104px; height: 104px; border-radius: 24px; }
+  h1 { font-size: 24px; margin: 20px 0 8px; }
+  p { margin: 0 0 24px; opacity: .75; }
+  a { display: block; margin: 12px 0; padding: 14px; border-radius: 14px; font-weight: 600; text-decoration: none; }
+  .main { background: #387c60; color: #fff; }
+  .other { background: rgba(127,127,127,.18); color: inherit; }
+</style>
+</head>
+<body>
+<img src="icon.png" alt="">
+<h1>Someone sent you a chess game</h1>
+<p>Get the free app, then open the link again to see the game.</p>
+<a class="main" href="https://testflight.apple.com/join/dar4SbMh">Get Pawn's Progress for iPhone</a>
+<a class="other" id="open" hidden>I already have the app</a>
+<script>
+  // The game is in the part of the address after the "#". It stays on this device: browsers never send it to a server.
+  var game = location.hash.slice(1), phone = /iPhone|iPod/.test(navigator.userAgent);
+  if (phone && /^[A-Za-z0-9_-]+$/.test(game)) {
+    var open = document.getElementById("open");
+    open.href = "pawnsprogress://game#" + game;
+    open.hidden = false;
+  }
+  // On to the download by itself, after a moment for people who have the app but opened this page inside another one.
+  if (phone) {
+    var timer = setTimeout(function () { location.href = "https://testflight.apple.com/join/dar4SbMh"; }, 3000);
+    document.getElementById("open").addEventListener("click", function () { clearTimeout(timer); });
+  }
+</script>
+</body>
+</html>
